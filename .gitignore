@@ -1,0 +1,9 @@
+.venv/
+data_raw/
+data_proc/
+.Renviron
+.env
+.Rhistory
+.Rproj.user/
+__pycache__/
+.ipynb_checkpoints/
