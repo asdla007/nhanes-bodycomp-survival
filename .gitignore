@@ -7,3 +7,4 @@ data_proc/
 .Rproj.user/
 __pycache__/
 .ipynb_checkpoints/
+scratch/
