@@ -1,3 +1,0 @@
-SELECT *
-FROM raw.dxx_1999
-LIMIT 5;
