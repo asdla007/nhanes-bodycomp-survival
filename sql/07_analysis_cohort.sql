@@ -1,4 +1,5 @@
 DROP TABLE IF EXISTS analysis.cohort_dxa;
+
 CREATE TABLE analysis.cohort_dxa AS
 
 SELECT 

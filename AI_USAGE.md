@@ -4,3 +4,7 @@
 - 2026-12-08 sql/06_cohort_flow.sql: 단계별 인원 쿼리 구조는 AI가 예시 제공, 직접 다시 작성하고 실행해 숫자 검증
 - 2026-12-09 sql/06_cohort_flow.sql: DXA 유효 기준 수정(dxdtopf 값 있음)과 추적 기간 단계 추가. 점검 쿼리는 AI 제공, 흐름표 수정은 직접 작성, 사람별 값 개수(0/5)로 검증
 - 2026-12-09 sql/07_analysis_cohort.sql: 분석용 표 구조는 AI가 예시 제공, 직접 다시 작성. 행 수·인원·ALM 결측으로 검증
+- 2026-12-09 docs/data_dictionary.md: 변수 설명 초안은 AI 제공, demo·dxx 코드값은 CDC 문서와 대조 (mort 코드값은 CDC R 스크립트로 대조 필요)
+- 2026-12-09 sql/08_staging_design.sql: 설계 변수 표 구조는 AI가 예시 제공, 직접 다시 작성. 사이클별 행 수, 4년 가중치 존재 여부, 가중치 합(미국 인구 규모)으로 검증
+- 2026-12-09 python/04_load_bmx.py: BMX 적재 반복 코드는 AI 제공, 출력된 행 수로 확인
+- 2026-12-09 sql/09_staging_bmx.sql: 예시 없이 직접 작성, AI는 리뷰(별칭, 열 이름 통일, ORDER BY 지적). 사이클별 행 수를 raw와 대조해 검증

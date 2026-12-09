@@ -20,3 +20,16 @@ dxdtopf    전신 체지방률(%)
 dxdlale / dxdrale   왼팔 / 오른팔 제지방량(g)
 dxdllle / dxdrlle   왼다리 / 오른다리 제지방량(g)
            → 네 개 합 = 팔다리 근육량(ALM), 키²로 나누면 ALMI
+
+[staging.design] 1인 1행
+sdmvstra   층(strata): 비슷한 지역을 묶은 큰 그룹
+sdmvpsu    PSU: 층 안에서 뽑힌 지역 단위
+wtmec2yr   2년 검진(MEC) 가중치: 이 사람이 미국인 몇 명을 대표하는지
+wtmec4yr   4년 검진 가중치 (1999-2002에만 있음)
+indfmpir   가구 소득 / 빈곤선 비율 (0~5, 5 이상은 5로 묶임)
+→ 8년 합산 가중치: 1999-2002는 wtmec4yr × 2/4, 2003·2005는 wtmec2yr × 1/4
+
+[staging.bmx] 1인 1행 (검진 받은 사람만)
+bmxwt   체중(kg)
+bmxht   키(cm)  → ALMI = alm(kg) / (키(m))²
+bmxbmi  BMI(kg/m²)
