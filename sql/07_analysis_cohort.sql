@@ -30,7 +30,8 @@ LEFT JOIN staging.bmx b ON d.seqn = b.seqn
 WHERE d.ridageyr >= 20
 AND m.eligstat = 1
 AND m.permth_exm > 0
-AND x.dxdtopf IS NOT NULL;
+AND x.dxdtopf IS NOT NULL
+AND b.bmxht IS NOT NULL;
 
 SELECT 
 COUNT(*) AS n,

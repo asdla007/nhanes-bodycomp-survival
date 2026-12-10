@@ -13,3 +13,4 @@
 - 2026-12-10 | sql/10_check_height_missing.sql | 키 결측자 비교 쿼리 구조 설명·재현 리뷰(PERCENTILE_CONT 문법) | 145명 vs 16,508명: 평균 나이 67.9 vs 49.0, 사망 71.0% vs 24.9%
 - 2026-12-10 | sql/06_cohort_flow.sql | 키 결측 제외 단계(ht_ok) 추가 구조 설명·재현 리뷰(IS NOT NULL, 쉼표, 별칭) | 최종 16,653 → 16,508명, 차이 145명이 키 결측 수와 일치
 - 2026-12-10 | docs/decisions.md | 분석 결정 메모 초안 작성 | 수치는 sql/06·sql/10 실행 결과와 대조
+- 2026-12-10 | sql/07_analysis_cohort.sql | 키 결측 제외 조건 추가 안내 | 82,540행/16,508명, 흐름표 최종 인원과 일치, almi·height NULL 0
