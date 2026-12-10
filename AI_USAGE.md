@@ -8,3 +8,4 @@
 - 2026-12-09 sql/08_staging_design.sql: 설계 변수 표 구조는 AI가 예시 제공, 직접 다시 작성. 사이클별 행 수, 4년 가중치 존재 여부, 가중치 합(미국 인구 규모)으로 검증
 - 2026-12-09 python/04_load_bmx.py: BMX 적재 반복 코드는 AI 제공, 출력된 행 수로 확인
 - 2026-12-09 sql/09_staging_bmx.sql: 예시 없이 직접 작성, AI는 리뷰(별칭, 열 이름 통일, ORDER BY 지적). 사이클별 행 수를 raw와 대조해 검증
+- 2026-12-10 | sql/07_analysis_cohort.sql | 가중치·BMX·ALMI 구조 설명 및 재현 코드 리뷰 | 83,265행/16,653명/wt8yr 이상 0/almi NULL=height NULL 725행 확인
