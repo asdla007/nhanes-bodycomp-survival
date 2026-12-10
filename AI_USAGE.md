@@ -10,3 +10,6 @@
 - 2026-12-09 sql/09_staging_bmx.sql: 예시 없이 직접 작성, AI는 리뷰(별칭, 열 이름 통일, ORDER BY 지적). 사이클별 행 수를 raw와 대조해 검증
 - 2026-12-10 | sql/07_analysis_cohort.sql | 가중치·BMX·ALMI 구조 설명 및 재현 코드 리뷰 | 83,265행/16,653명/wt8yr 이상 0/almi NULL=height NULL 725행 확인
 - 2026-12-10 | R/01_load_cohort.R | DBI·RPostgres 접속 코드 제공, rlang 설치 오류 해결 | nrow 83,265·n_distinct 16,653로 SQL 결과와 일치 확인
+- 2026-12-10 | sql/10_check_height_missing.sql | 키 결측자 비교 쿼리 구조 설명·재현 리뷰(PERCENTILE_CONT 문법) | 145명 vs 16,508명: 평균 나이 67.9 vs 49.0, 사망 71.0% vs 24.9%
+- 2026-12-10 | sql/06_cohort_flow.sql | 키 결측 제외 단계(ht_ok) 추가 구조 설명·재현 리뷰(IS NOT NULL, 쉼표, 별칭) | 최종 16,653 → 16,508명, 차이 145명이 키 결측 수와 일치
+- 2026-12-10 | docs/decisions.md | 분석 결정 메모 초안 작성 | 수치는 sql/06·sql/10 실행 결과와 대조
