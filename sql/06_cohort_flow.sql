@@ -20,6 +20,12 @@ SELECT seqn
 FROM staging.mort
 WHERE permth_exm > 0),
 
+ht_ok AS(
+SELECT seqn
+FROM staging.bmx
+WHERE bmxht IS NOT NULL
+),
+
 adult_elig AS(
 SELECT a.seqn
 FROM adult a
@@ -33,8 +39,12 @@ INNER JOIN dxx_ok b ON a.seqn=b.seqn),
 adult_elig_dxx_ok_fu_ok AS(
 SELECT a.seqn
 FROM adult_elig_dxx_ok a
-INNER JOIN fu_ok b ON a.seqn=b.seqn
-)
+INNER JOIN fu_ok b ON a.seqn=b.seqn),
+
+final_ht_ok AS(
+SELECT a.seqn
+FROM adult_elig_dxx_ok_fu_ok a
+INNER JOIN ht_ok h ON a.seqn=h.seqn)
 
 SELECT 'all' AS step, COUNT(*) AS n 
 FROM staging.demo
@@ -49,4 +59,7 @@ SELECT 'adult_elig_dxx_ok', COUNT(*)
 FROM adult_elig_dxx_ok
 UNION ALL
 SELECT 'adult_elig_dxx_ok_fu_ok', COUNT(*)
-FROM adult_elig_dxx_ok_fu_ok;
+FROM adult_elig_dxx_ok_fu_ok
+UNION ALL
+SELECT 'final_ht_ok', COUNT(*)
+FROM final_ht_ok;
