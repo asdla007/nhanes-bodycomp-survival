@@ -15,3 +15,4 @@
 - 2026-12-10 | docs/decisions.md | 분석 결정 메모 초안 작성 | 수치는 sql/06·sql/10 실행 결과와 대조
 - 2026-12-10 | sql/07_analysis_cohort.sql | 키 결측 제외 조건 추가 안내 | 82,540행/16,508명, 흐름표 최종 인원과 일치, almi·height NULL 0
 - 2026-12-11 | R/02_bodycomp_type.R, docs/decisions.md | 체성분 유형 코드 구조 설명·재현 리뷰(case_when 쉼표, 철자) | mult=1 합계 16,508명, NA 0
+- 2026-12-11 | sql/06, sql/07, R/01, R/02, docs/decisions.md | 체중 결측 33명 발견·제외 안내, bmi_cat 리뷰(case_when 위에서부터 판정, 기준 순서) | 16,475명/82,375행, 결측 0, bmi_cat NA 0

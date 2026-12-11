@@ -31,12 +31,14 @@ WHERE d.ridageyr >= 20
 AND m.eligstat = 1
 AND m.permth_exm > 0
 AND x.dxdtopf IS NOT NULL
-AND b.bmxht IS NOT NULL;
+AND b.bmxht IS NOT NULL
+AND b.bmxwt IS NOT NULL;
 
 SELECT 
 COUNT(*) AS n,
 COUNT(DISTINCT seqn) AS n_people,
 COUNT(*) FILTER(WHERE wt8yr =0 or wt8yr IS NULL) AS wt8yr_bad,
 COUNT(*) FILTER(WHERE almi IS NULL) AS almi_null,
-COUNT(*) FILTER(WHERE height_cm IS NULL) AS height_null
+COUNT(*) FILTER(WHERE height_cm IS NULL) AS height_null,
+COUNT(*) FILTER(WHERE weight_kg IS NULL) AS weight_null
 FROM analysis.cohort_dxa;
