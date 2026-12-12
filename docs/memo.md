@@ -23,3 +23,5 @@
 - 비만: 체지방률 남 ≥ 27%, 여 ≥ 38% (Baumgartner 2000)
 - 유형: normal(기준) / obese / sarcopenic / sarcopenic_obese
 - 민감도 분석 후보: EWGSOP2 ALMI 7.0 / 5.5
+
+-소득 결측 1,283명(7.8%)은 제외하지 않고 pir_cat "Missing" 범주로 포함.
