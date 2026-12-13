@@ -1,5 +1,5 @@
 # Body Composition Phenotypes and All-Cause Mortality in U.S. Adults (NHANES 1999–2006)
-
+> **Preliminary results** (single imputation; smoking and comorbidities not yet adjusted). Updates planned.
 Adults with low muscle mass had higher long-term mortality than those with normal body composition, even after adjusting for age, sex, race/ethnicity, and income.
 
 ## Data and cohort
