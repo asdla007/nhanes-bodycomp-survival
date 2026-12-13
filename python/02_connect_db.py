@@ -1,7 +1,9 @@
+import os
 import pandas as pd
 from sqlalchemy import create_engine
 
-engine = create_engine("postgresql+psycopg://postgres:1228@localhost:5432/nhanes")
+pw = os.environ["PGPASSWORD"]
+engine = create_engine(f"postgresql+psycopg://postgres:{pw}@localhost:5432/nhanes")
 
 # file_name
 files = {

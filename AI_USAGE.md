@@ -1,22 +1,24 @@
-- 2026-12-06 python/00_read_stat.py: pyreadstat 변수 라벨 확인 코드는 AI 제공, 출력된 라벨을 CDC 설명과 대조
-- 2026-12-06 python/03_load_mortality.py: 사망 파일 적재는 직접 작성, AI는 리뷰만. 행 수를 DEMO와 대조해 검증
-- 2026-12-07 sql/03_staging_demo.sql, sql/04_staging_mort.sql, sql/05_staging_dxx.sql: staging 쿼리는 직접 작성, AI는 리뷰(CAST 문법, 세미콜론, COUNT 열 실수 지적), 행 수로 검증
-- 2026-12-08 sql/06_cohort_flow.sql: 단계별 인원 쿼리 구조는 AI가 예시 제공, 직접 다시 작성하고 실행해 숫자 검증
-- 2026-12-09 sql/06_cohort_flow.sql: DXA 유효 기준 수정(dxdtopf 값 있음)과 추적 기간 단계 추가. 점검 쿼리는 AI 제공, 흐름표 수정은 직접 작성, 사람별 값 개수(0/5)로 검증
-- 2026-12-09 sql/07_analysis_cohort.sql: 분석용 표 구조는 AI가 예시 제공, 직접 다시 작성. 행 수·인원·ALM 결측으로 검증
-- 2026-12-09 docs/data_dictionary.md: 변수 설명 초안은 AI 제공, demo·dxx 코드값은 CDC 문서와 대조 (mort 코드값은 CDC R 스크립트로 대조 필요)
-- 2026-12-09 sql/08_staging_design.sql: 설계 변수 표 구조는 AI가 예시 제공, 직접 다시 작성. 사이클별 행 수, 4년 가중치 존재 여부, 가중치 합(미국 인구 규모)으로 검증
-- 2026-12-09 python/04_load_bmx.py: BMX 적재 반복 코드는 AI 제공, 출력된 행 수로 확인
-- 2026-12-09 sql/09_staging_bmx.sql: 예시 없이 직접 작성, AI는 리뷰(별칭, 열 이름 통일, ORDER BY 지적). 사이클별 행 수를 raw와 대조해 검증
-- 2026-12-10 | sql/07_analysis_cohort.sql | 가중치·BMX·ALMI 구조 설명 및 재현 코드 리뷰 | 83,265행/16,653명/wt8yr 이상 0/almi NULL=height NULL 725행 확인
-- 2026-12-10 | R/01_load_cohort.R | DBI·RPostgres 접속 코드 제공, rlang 설치 오류 해결 | nrow 83,265·n_distinct 16,653로 SQL 결과와 일치 확인
-- 2026-12-10 | sql/10_check_height_missing.sql | 키 결측자 비교 쿼리 구조 설명·재현 리뷰(PERCENTILE_CONT 문법) | 145명 vs 16,508명: 평균 나이 67.9 vs 49.0, 사망 71.0% vs 24.9%
-- 2026-12-10 | sql/06_cohort_flow.sql | 키 결측 제외 단계(ht_ok) 추가 구조 설명·재현 리뷰(IS NOT NULL, 쉼표, 별칭) | 최종 16,653 → 16,508명, 차이 145명이 키 결측 수와 일치
-- 2026-12-10 | docs/decisions.md | 분석 결정 메모 초안 작성 | 수치는 sql/06·sql/10 실행 결과와 대조
-- 2026-12-10 | sql/07_analysis_cohort.sql | 키 결측 제외 조건 추가 안내 | 82,540행/16,508명, 흐름표 최종 인원과 일치, almi·height NULL 0
-- 2026-12-11 | R/02_bodycomp_type.R, docs/decisions.md | 체성분 유형 코드 구조 설명·재현 리뷰(case_when 쉼표, 철자) | mult=1 합계 16,508명, NA 0
-- 2026-12-11 | sql/06, sql/07, R/01, R/02, docs/decisions.md | 체중 결측 33명 발견·제외 안내, bmi_cat 리뷰(case_when 위에서부터 판정, 기준 순서) | 16,475명/82,375행, 결측 0, bmi_cat NA 0
-- 2026-12-11 | R/03_table1.R | 가중 Table 1 구조 설명·재현 리뷰, 표 서식 코드(race 라벨, 머리글 N, 결측 표시) 제공 | 전체 N 16,475, 그룹 합 일치
-- 2026-12-12 | R/04_km.R | 가중 KM 개념 설명·구조 제공·재현 리뷰 | 선 4개 1에서 시작, 순서가 Table 1 사망률과 일치
-- 2026-12-12 | R/05_cox.R, docs/decisions.md | 가중 Cox 개념 설명·구조 제공·재현 리뷰(부등호 역전 발견) | 모델1·2 HR 방향 KM과 일치, pir_cat 합 16,475
-- 2026-12-13 | README.md, docs/decisions.md | README 초안 작성, Baumgartner 기준 출처 정리 | 숫자를 R 결과·Table 1과 대조, 기준값은 원문 발췌로 확인
+# AI 활용 기록
+
+형식: 날짜 | 파일 | AI가 한 일 | 검증
+
+- 2026-12-06 | python/00_read_stat.py | 변수 라벨 확인 코드 제공 | 라벨을 CDC 설명과 대조
+- 2026-12-06 | python/03_load_mortality.py | 직접 작성한 적재 코드 리뷰 | 행 수를 DEMO와 대조
+- 2026-12-07 | sql/03~05_staging_*.sql | 직접 작성한 staging 쿼리 리뷰 | 행 수 확인
+- 2026-12-08 | sql/06_cohort_flow.sql | 인원 흐름 쿼리 구조 예시 제공, 직접 재작성 | 단계별 인원 확인
+- 2026-12-09 | sql/06_cohort_flow.sql | DXA 유효 기준 점검 쿼리 제공 | 사람별 값 개수(0/5) 확인
+- 2026-12-09 | sql/07_analysis_cohort.sql | 분석용 표 구조 예시 제공, 직접 재작성 | 행 수·인원·결측 확인
+- 2026-12-09 | docs/data_dictionary.md | 변수 설명 초안 작성 | demo·dxx 코드값을 CDC 문서와 대조
+- 2026-12-09 | sql/08_staging_design.sql | 설계 변수 표 구조 예시 제공, 직접 재작성 | 사이클별 행 수, 가중치 합 확인
+- 2026-12-09 | python/04_load_bmx.py | BMX 적재 반복 코드 제공 | 행 수 확인
+- 2026-12-09 | sql/09_staging_bmx.sql | 직접 작성한 쿼리 리뷰 | 사이클별 행 수를 raw와 대조
+- 2026-12-10 | sql/07_analysis_cohort.sql | 가중치·BMX·ALMI 구조 설명, 재현 리뷰 | 행 수·인원, 가중치 이상값 0
+- 2026-12-10 | R/01_load_cohort.R | DB 접속 코드 제공, 설치 오류 해결 | 행 수·인원이 SQL 결과와 일치
+- 2026-12-10 | sql/10_check_height_missing.sql | 키 결측자 비교 쿼리 구조 설명, 재현 리뷰 | 결측자 145명 특성 비교
+- 2026-12-10 | sql/06·07, docs/decisions.md | 키 결측 제외 단계 안내, 결정 메모 초안 | 16,508명, 흐름표와 일치
+- 2026-12-11 | R/02_bodycomp_type.R | 체성분 유형 코드 구조 설명, 재현 리뷰 | 그룹 합계 일치, NA 0
+- 2026-12-11 | sql/06·07, R/01·02 | 체중 결측 33명 제외 안내, bmi_cat 리뷰 | 16,475명/82,375행, 결측 0
+- 2026-12-11 | R/03_table1.R | 가중 Table 1 구조 설명, 재현 리뷰, 표 서식 코드 제공 | 전체 N 16,475, 그룹 합 일치
+- 2026-12-12 | R/04_km.R | 가중 KM 개념 설명, 재현 리뷰 | 생존곡선 순서가 Table 1 사망률과 일치
+- 2026-12-12 | R/05_cox.R, docs/decisions.md | 가중 Cox 개념 설명, 재현 리뷰 | HR 방향이 KM과 일치, pir_cat 합 16,475
+- 2026-12-13 | README.md, docs/decisions.md | README 초안 작성, 기준값 출처 정리 | 숫자를 R 결과와 대조, 기준값은 원문 확인
