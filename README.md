@@ -25,6 +25,7 @@ Adults with low muscle mass had higher long-term mortality than those with norma
 | Obese | 9,175 | 19 | 2.18 | 1.14 (1.02–1.27) |
 | Sarcopenic | 1,271 | 23 | 2.77 | 1.77 (1.47–2.12) |
 | Sarcopenic obese | 1,215 | 40 | 5.65 | 1.38 (1.21–1.59) |
+
 ![Weighted Kaplan–Meier survival by body composition type](figures/km_bc_type.png)
 
 - 20-year survival: about 87% / 75% / 68% / 50%; weighted log-rank p < 0.001.
