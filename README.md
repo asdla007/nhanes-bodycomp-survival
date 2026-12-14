@@ -44,4 +44,7 @@ Adults with low muscle mass had higher long-term mortality than those with norma
 - `docs/`: decisions, data dictionary, AI usage
 
 ## Next steps
-Pool 5 imputations, restricted cubic splines, C-index and proportional hazards check, sensitivity analysis (EWGSOP2 cutoffs), Python reproduction.
+- Pool all 5 DXA imputations (Rubin's rules).
+- Add smoking status and baseline comorbidities (cancer, cardiovascular disease) as covariates.
+- Check the proportional hazards assumption.
+- Sensitivity analyses: exclude deaths in the first 2 years, exclude participants with baseline comorbidities, and apply EWGSOP2 muscle cutoffs.
